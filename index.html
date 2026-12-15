@@ -1,281 +1,649 @@
-<!DOCTYPE html> 
+
+<!DOCTYPE html>
 <html lang="en">
-   <head>
-      <meta charset="UTF-8">
-      <meta name="viewport" content="width=device-width, initial-scale=1.0">
-      <title>Maria Camila Correa</title>
-      <link rel="icon" href="favicon.ico" type="image/x-icon">
-      <link href="https://fonts.googleapis.com/css2?family=Lexend:wght@300;400;600&display=swap" rel="stylesheet">
-      <link href="https://fonts.googleapis.com/css2?family=Lexend:wght@300;400;600&family=Montserrat:wght@400;600;700&display=swap" rel="stylesheet">
-      <style> body { margin: 0; font-family: 'Lexend', sans-serif; line-height: 1.6; color: #111; background: #eaf6fb; } .container { width: 95%; max-width: 1400px; margin: 0 auto; } /* HEADER */ .site-header { border-bottom: none; background: #eaf6fb; position: sticky; top: 0; z-index: 1000; } .site-header nav { display: flex; gap: 22px; padding: 12px 0; justify-content: center; } .site-header nav a { text-decoration: none; color: #000; font-weight: 600; font-size: 20px; position: relative; padding-bottom: 6px; } .site-header nav a::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 6px; background: url("data:image/svg+xml,%3Csvg width='60' height='6' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M0 3 Q 10 0, 20 3 T 40 3 T 60 3' stroke='hotpink' stroke-width='3' fill='transparent'/%3E%3C/svg%3E") repeat-x; background-size: 60px 6px; } .site-header nav a:hover::after { background: url("data:image/svg+xml,%3Csvg width='60' height='6' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M0 3 Q 10 0, 20 3 T 40 3 T 60 3' stroke='black' stroke-width='3' fill='transparent'/%3E%3C/svg%3E") repeat-x; background-size: 60px 6px; } /* HERO */ .hero-heading { text-align: center; padding: 20px 0 10px; } .hero-heading h1 { font-family: 'Montserrat', sans-serif; font-weight: 700; font-size: clamp(48px, 7vw, 72px); margin: 0; } .hero-heading h3 { margin: 10px 0 0; font-size: 30px; color: #444; } .hero { display: flex; flex-wrap: nowrap; align-items: flex-start; gap: 24px; } 
-         
-.hero-text p {
-    font-size: 30px;
-}         
-         
-.hero img { 
-flex: 0 0 37.5%;
-height: auto;
-border-radius: 8px;
-object-fit: cover;
-border: none;
-outline: none;
-}         
-         
-         
-         
-         /* SECTIONS */ section { padding: 40px 0; } section h2 { font-size: 32px; margin-bottom: 16px; border-bottom: 1px solid #ccc; padding-bottom: 6px; } /* CAROUSEL */ #editor h2, #translator h2, #author h2 { text-align: center; } .carousel-wrapper { position: relative; overflow: hidden; margin-top: 16px; } .carousel { display: flex; gap: 16px; scroll-behavior: smooth; overflow-x: auto; scrollbar-width: none; } .carousel::-webkit-scrollbar { display: none; } .carousel-item { flex: 0 0 auto; text-align: center; } .carousel-item img { height: 337px; width: auto; border-radius: 6px; display: block; margin: 0 auto; } .carousel-item p { margin: 6px auto 0; font-size: 18px; color: #333; max-width: 337px; /* match image height width constraint */ word-wrap: break-word; overflow-wrap: break-word; } .carousel-btn { position: absolute; top: 50%; transform: translateY(-50%); background: rgba(255,255,255,0.8); border: none; font-size: 32px; cursor: pointer; padding: 4px 10px; border-radius: 4px; z-index: 5; } .carousel-btn.left { left: 4px; } .carousel-btn.right { right: 4px; } /* FOOTER */ footer { border-top: 1px solid #ccc; text-align: center; padding: 18px 0; font-size: 16px; color: #555; } 
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Maria Camila Correa</title>
+    <link rel="icon" href="favicon.ico" type="image/x-icon">
+    <link href="https://fonts.googleapis.com/css2?family=Lexend:wght@300;400;600&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&display=swap" rel="stylesheet">
 
+    <style>
+        body {
+            margin: 0;
+            font-family: 'Lexend', sans-serif;
+            line-height: 1.6;
+            color: #111;
+            background: #eaf6fb;
+        }
 
-         @media (max-width: 768px) {
+        .container {
+            width: 95%;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
 
-  .hero {
-    flex-direction: column;
-    align-items: center;
-  }
+        /* HEADER */
 
-  .hero img {
-    width: 80%;
-    max-width: 400px;
-  }
+        .site-header {
+            border-bottom: none;
+            background: #eaf6fb;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
 
-  .hero-text {
-    max-width: 100%;
-    margin-top: 20px;
-  }
+        .site-header nav {
+            display: flex;
+            gap: 22px;
+            padding: 12px 0;
+            justify-content: center;
+        }
 
-  .hero-text p {
-    font-size: 22px;
-  }
+        .site-header nav a {
+            text-decoration: none;
+            color: #000;
+            font-weight: 600;
+            font-size: 20px;
+            position: relative;
+            padding-bottom: 6px;
+        }
 
-}
-      
-      </style>
-   </head>
-   <body>
-      <header class="site-header">
-         <nav> <a href="#bio-heading">BIO</a> <a href="#editor">EDITOR</a> <a href="#translator">TRANSLATOR</a> <a href="#author">AUTHOR</a> <a href="#press">PRESS</a> </nav>
-      </header>
-      <main>
-         <!-- HERO HEADING --> 
-         <div class="hero-heading container" id="bio-heading">
+        .site-header nav a::after {
+            content: "";
+            position: absolute;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            height: 6px;
+            background: url("data:image/svg+xml,%3Csvg width='60' height='6' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M0 3 Q 10 0, 20 3 T 40 3 T 60 3' stroke='hotpink' stroke-width='3' fill='transparent'/%3E%3C/svg%3E") repeat-x;
+            background-size: 60px 6px;
+        }
+
+        .site-header nav a:hover::after {
+            background: url("data:image/svg+xml,%3Csvg width='60' height='6' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M0 3 Q 10 0, 20 3 T 40 3 T 60 3' stroke='black' stroke-width='3' fill='transparent'/%3E%3C/svg%3E") repeat-x;
+            background-size: 60px 6px;
+        }
+
+        /* HERO */
+
+        .hero-heading {
+            text-align: center;
+            padding: 20px 0 10px;
+        }
+
+        .hero-heading h1 {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 700;
+            font-size: clamp(48px, 7vw, 72px);
+            margin: 0;
+        }
+
+        .hero-heading h3 {
+            margin: 10px 0 0;
+            font-size: 30px;
+            color: #444;
+        }
+
+        .hero {
+            display: flex;
+            flex-wrap: nowrap;
+            align-items: flex-start;
+            gap: 24px;
+        }
+
+        .hero-text {
+            flex: 1 1 0;
+            min-width: 0;
+        }
+
+        .hero-text p {
+            font-size: 30px;
+        }
+
+        .hero img {
+            flex: 0 1 37.5%;
+            width: 37.5%;
+            max-width: 37.5%;
+            height: auto;
+            max-height: 650px;
+            object-fit: contain;
+            border-radius: 8px;
+            border: none;
+            outline: none;
+            display: block;
+        }
+
+        /* SECTIONS */
+
+        section {
+            padding: 40px 0;
+        }
+
+        section h2 {
+            font-size: 32px;
+            margin-bottom: 16px;
+            border-bottom: 1px solid #ccc;
+            padding-bottom: 6px;
+        }
+
+        /* CAROUSEL */
+
+        #editor h2,
+        #translator h2,
+        #author h2 {
+            text-align: center;
+        }
+
+        .carousel-wrapper {
+            position: relative;
+            overflow: hidden;
+            margin-top: 16px;
+        }
+
+        .carousel {
+            display: flex;
+            gap: 16px;
+            scroll-behavior: smooth;
+            overflow-x: auto;
+            scrollbar-width: none;
+        }
+
+        .carousel::-webkit-scrollbar {
+            display: none;
+        }
+
+        .carousel-item {
+            flex: 0 0 auto;
+            text-align: center;
+        }
+
+        .carousel-item img {
+            height: 337px;
+            width: auto;
+            border-radius: 6px;
+            display: block;
+            margin: 0 auto;
+        }
+
+        .carousel-item p {
+            margin: 6px auto 0;
+            font-size: 18px;
+            color: #333;
+            max-width: 337px;
+            word-wrap: break-word;
+            overflow-wrap: break-word;
+        }
+
+        /* OPTIONAL BOOK ACCOLADES */
+
+        .carousel-item .book-accolades {
+            margin: 7px auto 0;
+            font-size: 13px;
+            line-height: 1.45;
+            color: #555;
+            max-width: 300px;
+        }
+
+        .carousel-btn {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background: rgba(255,255,255,0.8);
+            border: none;
+            font-size: 32px;
+            cursor: pointer;
+            padding: 4px 10px;
+            border-radius: 4px;
+            z-index: 5;
+        }
+
+        .carousel-btn.left {
+            left: 4px;
+        }
+
+        .carousel-btn.right {
+            right: 4px;
+        }
+
+        /* MOBILE */
+
+        @media (max-width: 768px) {
+
+            .hero {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .hero img {
+                flex: 0 1 auto;
+                width: 80%;
+                max-width: 400px;
+                max-height: none;
+            }
+
+            .hero-text {
+                width: 100%;
+                max-width: 100%;
+                margin-top: 20px;
+            }
+
+            .hero-text p {
+                font-size: 22px;
+            }
+
+            .site-header nav {
+                gap: 12px;
+                flex-wrap: wrap;
+            }
+
+            .site-header nav a {
+                font-size: 16px;
+            }
+        }
+
+    </style>
+</head>
+
+<body>
+
+    <header class="site-header">
+        <nav>
+            <a href="#bio-heading">BIO</a>
+            <a href="#editor">EDITOR</a>
+            <a href="#translator">TRANSLATOR</a>
+            <a href="#author">AUTHOR</a>
+            <a href="#press">PRESS</a>
+        </nav>
+    </header>
+
+    <main>
+
+        <!-- HERO HEADING -->
+
+        <div class="hero-heading container" id="bio-heading">
             <h1>Maria Camila Correa</h1>
             <h3>Editor. Translator. Author.</h3>
-         </div>
-         <!-- BIO --> 
-         <section id="bio" class="container hero">
+        </div>
+
+        <!-- BIO -->
+
+        <section id="bio" class="container hero">
+
             <div id="bio-top" class="hero-text">
-               <p>
-                  
-               I was born in Medellín, Colombia, and spent the first seven years of my life there. Though I didn’t realize it at the time, my childhood bookshelf was remarkably international. I read Rafael Pombo from Colombia, as well as Michael Ende and the Brothers Grimm from Germany, The Little Prince and Babar from France, Max Velthuijs from the Netherlands... That early exposure has become a guiding principle in my career. I believe
-children’s literature is an essential form of cultural dialogue: a way for young readers to encounter traditions, sensibilities, and ways of thinking beyond their own.
 
-My life has continued to cross cultures and borders. After growing up in the United States, I moved to Scotland to earn a Master’s degree in Children’s Literature and Literacies from the University of Glasgow, then to England, where I began my publishing career at Little Tiger Press. In 2020, I returned to the U.S. and joined Random House, where I am now an editor at Random House Studio.
+                <p>
+                    I was born in Medellín, Colombia, and spent the first seven years of my life there. Though I didn’t realize it at the time, my childhood bookshelf was remarkably international. I read Rafael Pombo from Colombia, as well as Michael Ende and the Brothers Grimm from Germany, The Little Prince and Babar from France, Max Velthuijs from the Netherlands... That early exposure has become a guiding principle in my career. I believe children’s literature is an essential form of cultural dialogue: a way for young readers to encounter traditions, sensibilities, and ways of thinking beyond their own.
 
-Today, I acquire and edit picture books, looking for those that spark curiosity and wonder, that ask children to question and reimagine the world around them, and that reflect the specificity of their creators’ experiences while speaking to universal truths. My background in photojournalism also informs how I think about composition, perspective, and the relationship between words and images. 
+                    My life has continued to cross cultures and borders. After growing up in the United States, I moved to Scotland to earn a Master’s degree in Children’s Literature and Literacies from the University of Glasgow, then to England, where I began my publishing career at Little Tiger Press. In 2020, I returned to the U.S. and joined Random House, where I am now an editor at Random House Studio.
 
-Translation has become another essential dimension of my career. Alongside editing, I have translated approximately fifty children’s books into Spanish. I am also an author, with titles including Selena: A Little Golden Book Biography and Follow Me, Little Fox. 
+                    Today, I acquire and edit picture books, looking for those that spark curiosity and wonder, that ask children to question and reimagine the world around them, and that reflect the specificity of their creators’ experiences while speaking to universal truths. My background in photojournalism also informs how I think about composition, perspective, and the relationship between words and images.
 
-Moving between the roles of editor, translator, and writer has deepened my understanding of what it means to carry a story from one person—and sometimes one language and culture—to another.
+                    Translation has become another essential dimension of my career. Alongside editing, I have translated approximately fifty children’s books into Spanish. I am also an author, with titles including Selena: A Little Golden Book Biography and Follow Me, Little Fox.
 
-My goal is to build a list that brings distinctive voices and art styles to readers, that champions boundary-pushing creators, and that remains inspired and informed by a global perspective. 
-               
-               </p>
-               <p><em>Below is a sample of the books I have edited, translated and written...</em></p>
+                    Moving between the roles of editor, translator, and writer has deepened my understanding of what it means to carry a story from one person—and sometimes one language and culture—to another.
+
+                    My goal is to build a list that brings distinctive voices and art styles to readers, that champions boundary-pushing creators, and that remains inspired and informed by a global perspective.
+                </p>
+
+                <p><em>Below is a sample of the books I have edited, translated and written...</em></p>
+
             </div>
-            <img src="images/headshot.jpeg" alt="Maria Camila Correa"> 
-         </section>
-         <!-- EDITOR --> 
-         <section id="editor" class="container">
+
+            <img src="images/headshot.jpeg" alt="Maria Camila Correa">
+
+        </section>
+
+        <!-- EDITOR -->
+
+        <section id="editor" class="container">
+
             <h2>Books I've edited</h2>
+
             <div class="carousel-wrapper">
-               <button class="carousel-btn left">&#10094;</button> 
-               <div class="carousel">
 
-                  
-                  
-                                      
-<div class="carousel-item">
-                     <a href="https://www.penguinrandomhouse.com/books/807251/is-this-a-plum-a-peek-through-picture-book-by-dan-ojari-and-finn-ojari/" target="_blank"> <img src="images/plum.jpg" alt="Is This a Plum?"></a>
-                     <p><em>Is This a Plum?</em></p>
-                  </div>
+                <button class="carousel-btn left">&#10094;</button>
 
-                  
-                  <div class="carousel-item">
-                     <a href="https://www.penguinrandomhouse.com/books/740790/ritu-in-the-sun-by-moniza-hossain-illustrated-by-merce-lopez/" target="_blank"> <img src="images/ritu.jpg" alt="Ritu in the Sun"></a>
-                     <p><em>Ritu in the Sun</em></p>
-                  </div> 
-                  
-                  <div class="carousel-item">
-                     <a href="https://www.penguinrandomhouse.com/books/779911/crouton-by-kristine-a-lombardi/" target="_blank"> <img src="images/crouton.jpg" alt="Crouton"></a>
-                     <p><em>Crouton</em></p>
-                  </div>
+                <div class="carousel">
 
+                    <div class="carousel-item">
+                        <a href="https://www.penguinrandomhouse.com/books/807251/is-this-a-plum-a-peek-through-picture-book-by-dan-ojari-and-finn-ojari/" target="_blank" rel="noopener noreferrer">
+                            <img src="images/plum.jpg" alt="Is This a Plum?">
+                        </a>
+                        <p><em>Is This a Plum?</em></p>
+                        <p class="book-accolades">
+                            New York Times bestseller<br>
+                            Amazon Book of the Year 2026<br>
+                            B&amp;N Children's Gift Book of the Year 2026
+                        </p>
+                    </div>
 
-                  
+                    <div class="carousel-item">
+                        <a href="https://www.penguinrandomhouse.com/books/740790/ritu-in-the-sun-by-moniza-hossain-illustrated-by-merce-lopez/" target="_blank" rel="noopener noreferrer">
+                            <img src="images/ritu.jpg" alt="Ritu in the Sun">
+                        </a>
+                        <p><em>Ritu in the Sun</em></p>
+                        <p class="book-accolades">
+                            New York Public Library Best Books of 2026<br>
+                            Kirkus Reviews Best Books of 2026<br>
+                            Booklist Editor's Choice 2026
+                        </p>
+                    </div>
 
-<div class="carousel-item">
-                     <a href="https://www.penguinrandomhouse.com/books/771325/floor-it-by-bex-tobin-fine-illustrated-by-federico-fabiani/" target="_blank"> <img src="images/dreams.jpg" alt="Book of Dreams"></a>
-                     <p><em>Book of Dreams</em></p>
-                  </div>
+                    <div class="carousel-item">
+                        <a href="https://www.penguinrandomhouse.com/books/779911/crouton-by-kristine-a-lombardi/" target="_blank" rel="noopener noreferrer">
+                            <img src="images/crouton.jpg" alt="Crouton">
+                        </a>
+                        <p><em>Crouton</em></p>
+                        <p class="book-accolades">Kids' Indie Next List</p>
+                    </div>
 
-                  <div class="carousel-item">
-                     <a href="https://www.penguinrandomhouse.com/books/804795/morph-by-jennifer-black-reinhardt/" target="_blank"> <img src="images/morph.jpg" alt="Morph"></a>
-                     <p><em>Morph</em></p>
-                  </div>
+                    <div class="carousel-item">
+                        <a href="https://www.penguinrandomhouse.com/books/771325/floor-it-by-bex-tobin-fine-illustrated-by-federico-fabiani/" target="_blank" rel="noopener noreferrer">
+                            <img src="images/dreams.jpg" alt="Book of Dreams">
+                        </a>
+                        <p><em>Book of Dreams</em></p>
+                        <p class="book-accolades">
+                            <strong>Coming Spring 2027!</strong><br>
+                            <em>“A wide-eyed original that goes where not many kids’ books have gone before.”</em><br>
+                            —Kirkus Reviews
+                        </p>
+                    </div>
 
-                  <div class="carousel-item">
-                     <a href="https://www.penguinrandomhouse.com/books/778735/the-quest-for-the-longest-noodle-by-stephanie-ellen-sy-illustrated-by-cindy-wume/" target="_blank"> <img src="images/noodle.jpg" alt="The Quest for the Longest Noodle"></a>
-                     <p><em>The Quest for the Longest Noodle</em></p>
-                  </div>
-                  
-                  
+                    <div class="carousel-item">
+                        <a href="https://www.penguinrandomhouse.com/books/804795/morph-by-jennifer-black-reinhardt/" target="_blank" rel="noopener noreferrer">
+                            <img src="images/morph.jpg" alt="Morph">
+                        </a>
+                        <p><em>Morph</em></p>
+                        <p class="book-accolades">
+                            <em>“A nimble, scientifically sound parable about adapting to change.”</em><br>
+                            —Kirkus Reviews
+                        </p>
+                    </div>
 
-                  
-                  
+                    <div class="carousel-item">
+                        <a href="https://www.penguinrandomhouse.com/books/778735/the-quest-for-the-longest-noodle-by-stephanie-ellen-sy-illustrated-by-cindy-wume/" target="_blank" rel="noopener noreferrer">
+                            <img src="images/noodle.jpg" alt="The Quest for the Longest Noodle">
+                        </a>
+                        <p><em>The Quest for the Longest Noodle</em></p>
+                        <p class="book-accolades">
+                            <em>“A nourishing, multicultural celebration of food and connection.”</em><br>
+                            —Kirkus Reviews
+                        </p>
+                    </div>
 
-                           <div class="carousel-item">
-                     <a href="https://www.penguinrandomhouse.com/books/803064/hello-moon-by-lala-watkins/" target="_blank"> <img src="images/moon.jpg" alt="Hello, Moon!"></a>
-                     <p><em>Hello, Moon!</em></p>
-                  </div>
+                    <div class="carousel-item">
+                        <a href="https://www.penguinrandomhouse.com/books/803064/hello-moon-by-lala-watkins/" target="_blank" rel="noopener noreferrer">
+                            <img src="images/moon.jpg" alt="Hello, Moon!">
+                        </a>
+                        <p><em>Hello, Moon!</em></p>
+                        <p class="book-accolades"><strong>Coming Spring 2027!</strong></p>
+                    </div>
 
-                  
-                  <div class="carousel-item">
-                     <a href="https://www.penguinrandomhouse.com/books/717822/hello-sun-by-lala-watkins/" target="_blank"> <img src="images/sun.jpg" alt="Hello, Sun!"></a>
-                     <p><em>Hello, Sun!</em></p>
-                  </div>
+                    <div class="carousel-item">
+                        <a href="https://www.penguinrandomhouse.com/books/717822/hello-sun-by-lala-watkins/" target="_blank" rel="noopener noreferrer">
+                            <img src="images/sun.jpg" alt="Hello, Sun!">
+                        </a>
+                        <p><em>Hello, Sun!</em></p>
+                    </div>
 
-                                    <div class="carousel-item">
-                     <a href="https://www.penguinrandomhouse.com/books/718553/gertrude-gish-on-a-dish-on-a-fish-by-sarah-hwang/" target="_blank"> <img src="images/gertrude.jpg" alt="Gertrude Gish on a Dish on a Fish"></a>
-                     <p><em>Gertrude Gish<br>on a Dish on a Fish</em></p>
-                  </div>
-                  <div class="carousel-item">
-                     <a href="https://www.penguinrandomhouse.com/books/718556/momo-sees-the-sea-by-avani-dwivedi/" target="_blank"> <img src="images/momo.jpg" alt="Momo Sees the Sea"></a>
-                     <p><em>Momo Sees the Sea</em></p>
-                  </div>
-         
-                  
-               
+                    <div class="carousel-item">
+                        <a href="https://www.penguinrandomhouse.com/books/718553/gertrude-gish-on-a-dish-on-a-fish-by-sarah-hwang/" target="_blank" rel="noopener noreferrer">
+                            <img src="images/gertrude.jpg" alt="Gertrude Gish on a Dish on a Fish">
+                        </a>
+                        <p><em>Gertrude Gish<br>on a Dish on a Fish</em></p>
+                    </div>
 
-                  <div class="carousel-item">
-                     <a href="https://www.penguinrandomhouse.com/books/775921/to-knit-a-ghost-by-zb-asterplume-illustrated-by-heather-brockman-lee/" target="_blank"> <img src="images/knit.jpg" alt="To Knit a Ghost"></a>
-                     <p><em>To Knit a Ghost</em></p>
-                  </div>
+                    <div class="carousel-item">
+                        <a href="https://www.penguinrandomhouse.com/books/718556/momo-sees-the-sea-by-avani-dwivedi/" target="_blank" rel="noopener noreferrer">
+                            <img src="images/momo.jpg" alt="Momo Sees the Sea">
+                        </a>
+                        <p><em>Momo Sees the Sea</em></p>
+                    </div>
 
-                  <div class="carousel-item">
-                     <a href="https://www.penguinrandomhouse.com/books/804964/tony-rexs-seven-stomps-to-success-by-alex-latimer/" target="_blank"> <img src="images/rex.jpg" alt="Tony Rex's Seven Stomps to Success"></a>
-                     <p><em>Tony Rex's Seven Stomps to Success</em></p>
-                  </div>
+                    <div class="carousel-item">
+                        <a href="https://www.penguinrandomhouse.com/books/775921/to-knit-a-ghost-by-zb-asterplume-illustrated-by-heather-brockman-lee/" target="_blank" rel="noopener noreferrer">
+                            <img src="images/knit.jpg" alt="To Knit a Ghost">
+                        </a>
+                        <p><em>To Knit a Ghost</em></p>
+                    </div>
 
-                  
-                  
-                  
-                  <div class="carousel-item">
-                     <a href="https://www.penguinrandomhouse.com/books/771325/floor-it-by-bex-tobin-fine-illustrated-by-federico-fabiani/" target="_blank"> <img src="images/floor.jpg" alt="Floor It!"></a>
-                     <p><em>Floor It!</em></p>
-                  </div>
+                    <div class="carousel-item">
+                        <a href="https://www.penguinrandomhouse.com/books/804964/tony-rexs-seven-stomps-to-success-by-alex-latimer/" target="_blank" rel="noopener noreferrer">
+                            <img src="images/rex.jpg" alt="Tony Rex's Seven Stomps to Success">
+                        </a>
+                        <p><em>Tony Rex's Seven Stomps to Success</em></p>
+                    </div>
 
-                  <div class="carousel-item">
-                     <a href="https://www.penguinrandomhouse.com/books/706013/dr-seusss-how-the-grinch-lost-christmas-by-alastair-heim-illustrated-by-aristides-ruiz/" target="_blank"> <img src="images/grinch.jpg" alt="Dr. Seuss's How the Grinch Lost Christmas!"></a> 
-                     <p><em>Dr. Seuss's<br>How the Grinch Lost Christmas!</em></p>
-                  </div>
-                  <div class="carousel-item">
-                     <a href="https://www.penguinrandomhouse.com/books/748759/alfie-explores-a-to-z-by-jeff-drew/" target="_blank"> <img src="images/alfie.jpg" alt="Alfie Explores A to Z"></a>
-                     <p><em>Alfie Explores A to Z</em></p>
-                  </div>
-                  <div class="carousel-item">
-                     <a href="https://www.penguinrandomhouse.com/books/744522/dont-think-of-tigers-by-alex-latimer/" target="_blank"> <img src="images/tigers.jpg" alt="Don't Think of Tigers"> </a> 
-                     <p><em>Don't Think of Tigers</em></p>
-                  </div>
-                  <div class="carousel-item">
-                     <a href="https://www.penguinrandomhouse.com/books/752346/gray-squirrel-loses-it-by-cassandra-federman/" target="_blank"> <img src="images/squirrel.jpg" alt="Gray Squirrel Loses It!"></a>
-                     <p><em>Gray Squirrel Loses It!</em></p>
-                  </div>
-                  <div class="carousel-item">
-                     <a href="https://www.penguinrandomhouse.com/books/724056/not-like-every-day-by-stephanie-vw-lucianovic-illustrated-by-gabrielle-grimard/" target="_blank"> <img src="images/not.jpg" alt="Not Like Every Day"></a> 
-                     <p><em>Not Like Every Day</em></p>
-                  </div>
-                  <div class="carousel-item">
-                     <a href="https://www.penguinrandomhouse.com/books/714785/dr-seusss-horton-hears-a-boo-by-wade-bradford-illustrated-by-tom-brannon/" target="_blank"> <img src="images/horton.jpg" alt="Dr. Seuss's Horton Hears a Boo!"></a> 
-                     <p><em>Dr. Seuss's Horton Hears a Boo!</em></p>
-                  </div>
-                  <div class="carousel-item">
-                     <a href="https://www.penguinrandomhouse.com/books/709565/lets-celebrate-korean-new-year-by-michelle-w-park-illustrated-by-hyewon-yum/" target="_blank"> <img src="images/korean.jpg" alt="Let's Celebrate Korean New Year!"></a>
-                     <p><em>Let's Celebrate Korean New Year!</em></p>
-                  </div>
-                  <div class="carousel-item">
-                     <a href="https://www.penguinrandomhouse.com/books/608357/sleep-little-dozer-by-diana-murray-illustrated-by-cleonique-hilsaca/" target="_blank"> <img src="images/dozer.jpg" alt="Sleep, Little Dozer"></a>
-                     <p><em>Sleep, Little Dozer</em></p>
-                  </div>
+                    <div class="carousel-item">
+                        <a href="https://www.penguinrandomhouse.com/books/771325/floor-it-by-bex-tobin-fine-illustrated-by-federico-fabiani/" target="_blank" rel="noopener noreferrer">
+                            <img src="images/floor.jpg" alt="Floor It!">
+                        </a>
+                        <p><em>Floor It!</em></p>
+                    </div>
 
-               </div>
-               <button class="carousel-btn right">&#10095;</button> 
+                    <div class="carousel-item">
+                        <a href="https://www.penguinrandomhouse.com/books/706013/dr-seusss-how-the-grinch-lost-christmas-by-alastair-heim-illustrated-by-aristides-ruiz/" target="_blank" rel="noopener noreferrer">
+                            <img src="images/grinch.jpg" alt="Dr. Seuss's How the Grinch Lost Christmas!">
+                        </a>
+                        <p><em>Dr. Seuss's<br>How the Grinch Lost Christmas!</em></p>
+                    </div>
+
+                    <div class="carousel-item">
+                        <a href="https://www.penguinrandomhouse.com/books/748759/alfie-explores-a-to-z-by-jeff-drew/" target="_blank" rel="noopener noreferrer">
+                            <img src="images/alfie.jpg" alt="Alfie Explores A to Z">
+                        </a>
+                        <p><em>Alfie Explores A to Z</em></p>
+                    </div>
+
+                    <div class="carousel-item">
+                        <a href="https://www.penguinrandomhouse.com/books/744522/dont-think-of-tigers-by-alex-latimer/" target="_blank" rel="noopener noreferrer">
+                            <img src="images/tigers.jpg" alt="Don't Think of Tigers">
+                        </a>
+                        <p><em>Don't Think of Tigers</em></p>
+                    </div>
+
+                    <div class="carousel-item">
+                        <a href="https://www.penguinrandomhouse.com/books/752346/gray-squirrel-loses-it-by-cassandra-federman/" target="_blank" rel="noopener noreferrer">
+                            <img src="images/squirrel.jpg" alt="Gray Squirrel Loses It!">
+                        </a>
+                        <p><em>Gray Squirrel Loses It!</em></p>
+                    </div>
+
+                    <div class="carousel-item">
+                        <a href="https://www.penguinrandomhouse.com/books/724056/not-like-every-day-by-stephanie-vw-lucianovic-illustrated-by-gabrielle-grimard/" target="_blank" rel="noopener noreferrer">
+                            <img src="images/not.jpg" alt="Not Like Every Day">
+                        </a>
+                        <p><em>Not Like Every Day</em></p>
+                    </div>
+
+                    <div class="carousel-item">
+                        <a href="https://www.penguinrandomhouse.com/books/714785/dr-seusss-horton-hears-a-boo-by-wade-bradford-illustrated-by-tom-brannon/" target="_blank" rel="noopener noreferrer">
+                            <img src="images/horton.jpg" alt="Dr. Seuss's Horton Hears a Boo!">
+                        </a>
+                        <p><em>Dr. Seuss's Horton Hears a Boo!</em></p>
+                    </div>
+
+                    <div class="carousel-item">
+                        <a href="https://www.penguinrandomhouse.com/books/709565/lets-celebrate-korean-new-year-by-michelle-w-park-illustrated-by-hyewon-yum/" target="_blank" rel="noopener noreferrer">
+                            <img src="images/korean.jpg" alt="Let's Celebrate Korean New Year!">
+                        </a>
+                        <p><em>Let's Celebrate Korean New Year!</em></p>
+                    </div>
+
+                    <div class="carousel-item">
+                        <a href="https://www.penguinrandomhouse.com/books/608357/sleep-little-dozer-by-diana-murray-illustrated-by-cleonique-hilsaca/" target="_blank" rel="noopener noreferrer">
+                            <img src="images/dozer.jpg" alt="Sleep, Little Dozer">
+                        </a>
+                        <p><em>Sleep, Little Dozer</em></p>
+                    </div>
+
+                </div>
+
+                <button class="carousel-btn right">&#10095;</button>
+
             </div>
-         </section>
-         <!-- TRANSLATOR --> 
-         <section id="translator" class="container">
+        </section>
+
+        <!-- TRANSLATOR -->
+
+        <section id="translator" class="container">
+
             <h2>Books I've translated</h2>
+
             <div class="carousel-wrapper">
-               <button class="carousel-btn left">&#10094;</button> 
-               <div class="carousel">
-                  <div class="carousel-item">
-                     <a href="https://www.penguinrandomhouse.com/books/711798/mi-hermano-esta-lejos-my-brother-is-away-spanish-edition-by-sara-greenwood-illustrated-by-luisa-uribe-translated-by-maria-correa/" target="_blank"> <img src="images/hermano.jpg" alt="Mi hermano está lejos (My Brother is Away)"> </a> 
-                     <p><em>Mi hermano está lejos<br>(My Brother is Away)</em></p>
-                  </div>
-                  <div class="carousel-item">
-                     <a href="https://www.penguinrandomhouse.com/books/752473/tamales-para-navidad-tamales-for-christmas-spanish-edition-by-stephen-briseno-illustrated-by-sonia-sanchez-translated-by-maria-camila-correa/" target="_blank"> <img src="images/tamales.jpg" alt="Tamales para Navidad (Tamales for Christmas)"> </a> 
-                     <p><em>Tamales para Navidad<br>(Tamales for Christmas)</em></p>
-                  </div>
-                  <div class="carousel-item">
-                     <a href="https://www.penguinrandomhouse.com/books/737885/un-plato-de-esperanza-a-plate-of-hope-spanish-edition-by-erin-frankel-illustrated-by-paola-escobar/" target="_blank"> <img src="images/plato.jpg" alt="Un plato de esperanza (A Plate of Hope)"> </a> 
-                     <p><em>Un plato de esperanza<br>(A Plate of Hope)</em></p>
-                  </div>
-                  <div class="carousel-item">
-                     <a href="https://www.penguinrandomhouse.com/books/756677/mi-little-golden-book-sobre-taylor-swift-my-little-golden-book-about-taylor-swift-spanish-edition-by-wendy-loggia-illustrated-by-elisa-chavarri-translated-by-maria-correa/" target="_blank"> <img src="images/taylor.jpg" alt="Mi Little Golden Book sobre Taylor Swift"> </a> 
-                     <p><em>Mi Little Golden Book<br>sobre Taylor Swift</em></p>
-                  </div>
-               </div>
-               <button class="carousel-btn right">&#10095;</button> 
+
+                <button class="carousel-btn left">&#10094;</button>
+
+                <div class="carousel">
+
+                    <div class="carousel-item">
+                        <a href="https://www.penguinrandomhouse.com/books/711798/mi-hermano-esta-lejos-my-brother-is-away-spanish-edition-by-sara-greenwood-illustrated-by-luisa-uribe-translated-by-maria-correa/" target="_blank" rel="noopener noreferrer">
+                            <img src="images/hermano.jpg" alt="Mi hermano está lejos (My Brother is Away)">
+                        </a>
+                        <p><em>Mi hermano está lejos<br>(My Brother is Away)</em></p>
+                    </div>
+
+                    <div class="carousel-item">
+                        <a href="https://www.penguinrandomhouse.com/books/752473/tamales-para-navidad-tamales-for-christmas-spanish-edition-by-stephen-briseno-illustrated-by-sonia-sanchez-translated-by-maria-camila-correa/" target="_blank" rel="noopener noreferrer">
+                            <img src="images/tamales.jpg" alt="Tamales para Navidad (Tamales for Christmas)">
+                        </a>
+                        <p><em>Tamales para Navidad<br>(Tamales for Christmas)</em></p>
+                    </div>
+
+                    <div class="carousel-item">
+                        <a href="https://www.penguinrandomhouse.com/books/737885/un-plato-de-esperanza-a-plate-of-hope-spanish-edition-by-erin-frankel-illustrated-by-paola-escobar/" target="_blank" rel="noopener noreferrer">
+                            <img src="images/plato.jpg" alt="Un plato de esperanza (A Plate of Hope)">
+                        </a>
+                        <p><em>Un plato de esperanza<br>(A Plate of Hope)</em></p>
+                    </div>
+
+                    <div class="carousel-item">
+                        <a href="https://www.penguinrandomhouse.com/books/756677/mi-little-golden-book-sobre-taylor-swift-my-little-golden-book-about-taylor-swift-spanish-edition-by-wendy-loggia-illustrated-by-elisa-chavarri-translated-by-maria-correa/" target="_blank" rel="noopener noreferrer">
+                            <img src="images/taylor.jpg" alt="Mi Little Golden Book sobre Taylor Swift">
+                        </a>
+                        <p><em>Mi Little Golden Book<br>sobre Taylor Swift</em></p>
+                    </div>
+
+                </div>
+
+                <button class="carousel-btn right">&#10095;</button>
+
             </div>
-         </section>
-         <!-- AUTHOR --> 
-         <section id="author" class="container">
+        </section>
+
+        <!-- AUTHOR -->
+
+        <section id="author" class="container">
+
             <h2>Books I've written</h2>
+
             <div class="carousel-wrapper">
-               <button class="carousel-btn left">&#10094;</button> 
-               <div class="carousel">
-                  <div class="carousel-item">
-                     <a href="https://www.amazon.com/Follow-Me-Little-Fox-Journey/dp/1680101285" target="_blank"> <img src="images/fox.jpg" alt="Follow Me Little Fox"></a> 
-                     <p><em>Follow Me Little Fox</em></p>
-                  </div>
-                  <div class="carousel-item">
-                     <a href="https://www.amazon.com/-/es/Noahs-Noisy-Night-Maria-Correa/dp/1788813081/" target="_blank"> <img src="images/noah.jpg" alt="Noah's Noisy Night"></a> 
-                     <p><em>Noah's Noisy Night</em></p>
-                  </div>
-                  <div class="carousel-item">
-                     <a href="https://www.penguinrandomhouse.com/books/704146/spanish-is-my-superpower-sesame-street-by-maria-correa-illustrated-by-shane-clester/" target="_blank"> <img src="images/super.jpg" alt="Spanish Is My Superpower"></a> 
-                     <p><em>Spanish Is My Superpower</em></p>
-                  </div>
-                  <div class="carousel-item">
-                     <a href="https://www.penguinrandomhouse.com/books/743967/mi-little-golden-book-sobre-selena-my-little-golden-book-about-selena-spanish-edition-by-maria-correa-illustrated-by-paula-zamudio/" target="_blank"> <img src="images/selena.jpg" alt="Mi Little Golden Book sobre Selena"></a> 
-                     <p><em>Mi Little Golden Book<br>sobre Selena</em></p>
-                  </div>
-                  <div class="carousel-item">
-                     <a href="https://www.penguinrandomhouse.com/books/726220/mi-little-golden-book-sobre-rita-moreno-rita-moreno-a-little-golden-book-biography-spanish-edition-by-maria-correa-illustrated-by-maine-diaz/" target="_blank"> <img src="images/rita.jpg" alt="Mi Little Golden Book sobre Rita Moreno"></a> 
-                     <p><em>Mi Little Golden Book sobre Rita Moreno</em></p>
-                  </div>
-                  <div class="carousel-item">
-                     <a href="https://www.penguinrandomhouse.com/books/710004/bob-ross-a-little-golden-book-biography-by-maria-correa-illustrated-by-jeff-crowther/" target="_blank"> <img src="images/bobross.jpg" alt="Bob Ross: A Little Golden Book Biography"></a> 
-                     <p><em>Bob Ross:<br>A Little Golden Book Biography</em></p>
-                  </div>
-               </div>
-               <button class="carousel-btn right">&#10095;</button> 
+
+                <button class="carousel-btn left">&#10094;</button>
+
+                <div class="carousel">
+
+                    <div class="carousel-item">
+                        <a href="https://www.amazon.com/Follow-Me-Little-Fox-Journey/dp/1680101285" target="_blank" rel="noopener noreferrer">
+                            <img src="images/fox.jpg" alt="Follow Me Little Fox">
+                        </a>
+                        <p><em>Follow Me Little Fox</em></p>
+                    </div>
+
+                    <div class="carousel-item">
+                        <a href="https://www.amazon.com/-/es/Noahs-Noisy-Night-Maria-Correa/dp/1788813081/" target="_blank" rel="noopener noreferrer">
+                            <img src="images/noah.jpg" alt="Noah's Noisy Night">
+                        </a>
+                        <p><em>Noah's Noisy Night</em></p>
+                    </div>
+
+                    <div class="carousel-item">
+                        <a href="https://www.penguinrandomhouse.com/books/704146/spanish-is-my-superpower-sesame-street-by-maria-correa-illustrated-by-shane-clester/" target="_blank" rel="noopener noreferrer">
+                            <img src="images/super.jpg" alt="Spanish Is My Superpower">
+                        </a>
+                        <p><em>Spanish Is My Superpower</em></p>
+                    </div>
+
+                    <div class="carousel-item">
+                        <a href="https://www.penguinrandomhouse.com/books/743967/mi-little-golden-book-sobre-selena-my-little-golden-book-about-selena-spanish-edition-by-maria-correa-illustrated-by-paula-zamudio/" target="_blank" rel="noopener noreferrer">
+                            <img src="images/selena.jpg" alt="Mi Little Golden Book sobre Selena">
+                        </a>
+                        <p><em>Mi Little Golden Book<br>sobre Selena</em></p>
+                    </div>
+
+                    <div class="carousel-item">
+                        <a href="https://www.penguinrandomhouse.com/books/726220/mi-little-golden-book-sobre-rita-moreno-rita-moreno-a-little-golden-book-biography-spanish-edition-by-maria-correa-illustrated-by-maine-diaz/" target="_blank" rel="noopener noreferrer">
+                            <img src="images/rita.jpg" alt="Mi Little Golden Book sobre Rita Moreno">
+                        </a>
+                        <p><em>Mi Little Golden Book sobre Rita Moreno</em></p>
+                    </div>
+
+                    <div class="carousel-item">
+                        <a href="https://www.penguinrandomhouse.com/books/710004/bob-ross-a-little-golden-book-biography-by-maria-correa-illustrated-by-jeff-crowther/" target="_blank" rel="noopener noreferrer">
+                            <img src="images/bobross.jpg" alt="Bob Ross: A Little Golden Book Biography">
+                        </a>
+                        <p><em>Bob Ross:<br>A Little Golden Book Biography</em></p>
+                    </div>
+
+                </div>
+
+                <button class="carousel-btn right">&#10095;</button>
+
             </div>
-         </section>
-      </main>
-      <footer>
-         <p>© 2025 Maria Camila Correa</p>
-      </footer>
-      <script> document.querySelectorAll('.carousel-wrapper').forEach(wrapper => { const carousel = wrapper.querySelector('.carousel'); const leftBtn = wrapper.querySelector('.carousel-btn.left'); const rightBtn = wrapper.querySelector('.carousel-btn.right'); if (!carousel || !leftBtn || !rightBtn) return; function scrollAmount() { const item = carousel.querySelector('.carousel-item'); return item ? item.offsetWidth + 16 : 300; } leftBtn.addEventListener('click', () => { carousel.scrollBy({ left: -scrollAmount(), behavior: 'smooth' }); }); rightBtn.addEventListener('click', () => { carousel.scrollBy({ left: scrollAmount(), behavior: 'smooth' }); }); }); </script> 
-   </body>
+        </section>
+
+        <!-- PRESS -->
+
+        <section id="press" class="container">
+
+            <h2>PRESS</h2>
+
+            <p>
+                <a href="https://www.onlypicturebooks.com/2025/03/24/editor-interview-maria-correa-random-house-childrens-books/"
+                   target="_blank"
+                   rel="noopener noreferrer">
+                    Only Picture Books: Editor Interview: Maria Correa
+                </a>
+            </p>
+
+        </section>
+
+    </main>
+
+    <!-- CAROUSEL FUNCTIONALITY -->
+
+    <script>
+        document.querySelectorAll('.carousel-wrapper').forEach(wrapper => {
+
+            const carousel = wrapper.querySelector('.carousel');
+            const leftBtn = wrapper.querySelector('.carousel-btn.left');
+            const rightBtn = wrapper.querySelector('.carousel-btn.right');
+
+            if (!carousel || !leftBtn || !rightBtn) return;
+
+            function scrollAmount() {
+                const item = carousel.querySelector('.carousel-item');
+                return item ? item.offsetWidth + 16 : 300;
+            }
+
+            leftBtn.addEventListener('click', () => {
+                carousel.scrollBy({
+                    left: -scrollAmount(),
+                    behavior: 'smooth'
+                });
+            });
+
+            rightBtn.addEventListener('click', () => {
+                carousel.scrollBy({
+                    left: scrollAmount(),
+                    behavior: 'smooth'
+                });
+            });
+
+        });
+    </script>
+
+</body>
 </html>
