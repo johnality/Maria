@@ -9,6 +9,10 @@
     <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&display=swap" rel="stylesheet">
 
     <style>
+        html {
+            scroll-behavior: smooth;
+        }
+
         body {
             margin: 0;
             font-family: 'Lexend', sans-serif;
@@ -61,7 +65,7 @@
         }
 
         .site-header nav a:hover::after {
-            background: url("data:image/svg+xml,%3Csvg width='60' height='6' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M0 3 Q 10 0, 20 3 T 40 3 T 60 3' stroke='black' stroke-width='3' fill='transparent'/%3E%%3C/svg%3E") repeat-x;
+            background: url("data:image/svg+xml,%3Csvg width='60' height='6' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M0 3 Q 10 0, 20 3 T 40 3 T 60 3' stroke='black' stroke-width='3' fill='transparent'/%3E%3C/svg%3E") repeat-x;
             background-size: 60px 6px;
         }
 
@@ -91,8 +95,8 @@
 
         .hero img {
             float: right;
-            width: 46%;
-            max-width: 46%;
+            width: 50%;
+            max-width: 50%;
             height: auto;
             max-height: 650px;
             object-fit: contain;
@@ -190,8 +194,9 @@
         }
 
         .carousel-item ul.book-accolades {
-            padding-left: 18px;
-            text-align: left;
+            padding-left: 0;
+            list-style-position: inside;
+            text-align: center;
         }
 
         .carousel-item ul.book-accolades li {
@@ -248,18 +253,33 @@
         }
 
         #press a {
+            display: inline-block;
+            position: relative;
+            padding-bottom: 8px;
             font-size: 25px;
             font-weight: 600;
             color: #111;
-            text-decoration: underline;
-            text-decoration-color: hotpink;
-            text-decoration-thickness: 3px;
-            text-underline-offset: 7px;
+            text-decoration: none;
+        }
+
+        #press a::after {
+            content: "";
+            position: absolute;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            height: 6px;
+            background: url("data:image/svg+xml,%3Csvg width='60' height='6' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M0 3 Q 10 0, 20 3 T 40 3 T 60 3' stroke='hotpink' stroke-width='3' fill='transparent'/%3E%3C/svg%3E") repeat-x;
+            background-size: 60px 6px;
         }
 
         #press a:hover {
             color: hotpink;
-            text-decoration-color: #111;
+        }
+
+        #press a:hover::after {
+            background: url("data:image/svg+xml,%3Csvg width='60' height='6' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M0 3 Q 10 0, 20 3 T 40 3 T 60 3' stroke='black' stroke-width='3' fill='transparent'/%3E%3C/svg%3E") repeat-x;
+            background-size: 60px 6px;
         }
 
         /* MOBILE */
@@ -274,8 +294,8 @@
 
             .hero img {
                 float: none;
-                width: 80%;
-                max-width: 400px;
+                width: 85%;
+                max-width: 440px;
                 max-height: none;
                 margin: 0 auto 20px;
             }
@@ -307,11 +327,11 @@
     </style>
 </head>
 
-<body>
+<body id="top">
 
     <header class="site-header">
         <nav>
-            <a href="#bio-heading">BIO</a>
+            <a href="#top">BIO</a>
             <a href="#editor">EDITOR</a>
             <a href="#translator">TRANSLATOR</a>
             <a href="#author">AUTHOR</a>
@@ -359,8 +379,6 @@
                 <p>
                     My goal is to build a list that brings distinctive voices and art styles to readers, that champions boundary-pushing creators, and that remains inspired and informed by a global perspective.
                 </p>
-
-                <p><em>Below is a sample of the books I have edited, translated and written...</em></p>
 
             </div>
 
@@ -493,9 +511,7 @@
 
                     <div class="carousel-item">
                         <a href="https://www.penguinrandomhouse.com/books/771325/floor-it-by-bex-tobin-fine-illustrated-by-federico-fabiani/" target="_blank" rel="noopener noreferrer">
-                            <img src="images/floor.jpg" alt="Floor It!">
-                        </a>
-                        <p><em>Floor It!</em></p>
+                            <img src="images/floor.jpg" alt="Floor It!</em></p>
                     </div>
 
                     <div class="carousel-item">
@@ -645,6 +661,14 @@
                     </div>
 
                     <div class="carousel-item">
+                        <a href="https://www.penguinrandomhouse.com/books/710004/bob-ross-a-little-golden-book-biography-by-maria-correa-illustrated-by-jeff-crowther/" target="_blank" rel="noopener noreferrer">
+                            <img src="images/bobross.jpg" alt="Bob Ross: A Little Golden Book Biography">
+                        </a>
+                        <p><em>Bob Ross:<br>A Little Golden Book Biography</em></p>
+                    </div>
+
+
+                    <div class="carousel-item">
                         <a href="https://www.penguinrandomhouse.com/books/743967/mi-little-golden-book-sobre-selena-my-little-golden-book-about-selena-spanish-edition-by-maria-correa-illustrated-by-paula-zamudio/" target="_blank" rel="noopener noreferrer">
                             <img src="images/selena.jpg" alt="Mi Little Golden Book sobre Selena">
                         </a>
@@ -655,15 +679,9 @@
                         <a href="https://www.penguinrandomhouse.com/books/726220/mi-little-golden-book-sobre-rita-moreno-rita-moreno-a-little-golden-book-biography-spanish-edition-by-maria-correa-illustrated-by-maine-diaz/" target="_blank" rel="noopener noreferrer">
                             <img src="images/rita.jpg" alt="Mi Little Golden Book sobre Rita Moreno">
                         </a>
-                        <p><em>Mi Little Golden Book sobre Rita Moreno</em></p>
+                        <p><em>Mi Little Golden Book<br>sobre Rita Moreno</em></p>
                     </div>
 
-                    <div class="carousel-item">
-                        <a href="https://www.penguinrandomhouse.com/books/710004/bob-ross-a-little-golden-book-biography-by-maria-correa-illustrated-by-jeff-crowther/" target="_blank" rel="noopener noreferrer">
-                            <img src="images/bobross.jpg" alt="Bob Ross: A Little Golden Book Biography">
-                        </a>
-                        <p><em>Bob Ross:<br>A Little Golden Book Biography</em></p>
-                    </div>
 
                     <div class="carousel-item">
                         <a href="https://www.penguinrandomhouse.com/books/704146/spanish-is-my-superpower-sesame-street-by-maria-correa-illustrated-by-shane-clester/" target="_blank" rel="noopener noreferrer">
@@ -689,7 +707,7 @@
                 <a href="https://www.onlypicturebooks.com/2025/03/24/editor-interview-maria-correa-random-house-childrens-books/"
                    target="_blank"
                    rel="noopener noreferrer">
-                    Only Picture Books: Editor Interview: Maria Correa
+                    Only Picture Books: Editor Interview
                 </a>
             </p>
 
